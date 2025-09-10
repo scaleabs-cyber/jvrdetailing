@@ -5,7 +5,7 @@ import { Phone, MessageCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface FormTabsProps {
-  children: React.ReactNode
+  children?: React.ReactNode
 }
 
 export default function FormTabs({ children }: FormTabsProps) {
@@ -45,7 +45,123 @@ export default function FormTabs({ children }: FormTabsProps) {
       <div className="min-h-[400px]">
         {activeTab === 'estimate' && (
           <div className="animate-in fade-in-50 duration-300">
-            {children}
+            {children || (
+              <div className="space-y-6">
+                <div className="text-center mb-8">
+                  <h3 className="font-heading text-2xl font-semibold text-brand-white mb-2">
+                    Book Your Estimate
+                  </h3>
+                  <p className="text-gray-300">
+                    Tell us about your vehicle and we&apos;ll provide a detailed estimate.
+                  </p>
+                </div>
+                
+                <form className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                        Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        id="name"
+                        className="w-full px-4 py-3 bg-brand-black2 border border-brand-red/20 rounded-xl text-brand-white placeholder-gray-500 focus:border-brand-red focus:outline-none transition-colors"
+                        placeholder="Your full name"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+                        Email *
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        className="w-full px-4 py-3 bg-brand-black2 border border-brand-red/20 rounded-xl text-brand-white placeholder-gray-500 focus:border-brand-red focus:outline-none transition-colors"
+                        placeholder="your@email.com"
+                        required
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-2">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        className="w-full px-4 py-3 bg-brand-black2 border border-brand-red/20 rounded-xl text-brand-white placeholder-gray-500 focus:border-brand-red focus:outline-none transition-colors"
+                        placeholder="(555) 123-4567"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="vehicle" className="block text-sm font-medium text-gray-300 mb-2">
+                        Vehicle (Year/Make/Model) *
+                      </label>
+                      <input
+                        type="text"
+                        id="vehicle"
+                        className="w-full px-4 py-3 bg-brand-black2 border border-brand-red/20 rounded-xl text-brand-white placeholder-gray-500 focus:border-brand-red focus:outline-none transition-colors"
+                        placeholder="2023 Ferrari 488 GTB"
+                        required
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="services" className="block text-sm font-medium text-gray-300 mb-2">
+                      Services of Interest
+                    </label>
+                    <select
+                      id="services"
+                      multiple
+                      className="w-full px-4 py-3 bg-brand-black2 border border-brand-red/20 rounded-xl text-brand-white focus:border-brand-red focus:outline-none transition-colors"
+                    >
+                      <option value="paint-correction">Paint Correction</option>
+                      <option value="ceramic-coating">Ceramic Coating</option>
+                      <option value="ppf">Paint Protection Film</option>
+                      <option value="interior">Interior Restoration</option>
+                      <option value="wheels">Wheel & Brake Decon</option>
+                      <option value="engine">Engine Bay Detail</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="notes" className="block text-sm font-medium text-gray-300 mb-2">
+                      Additional Notes
+                    </label>
+                    <textarea
+                      id="notes"
+                      rows={4}
+                      className="w-full px-4 py-3 bg-brand-black2 border border-brand-red/20 rounded-xl text-brand-white placeholder-gray-500 focus:border-brand-red focus:outline-none transition-colors resize-none"
+                      placeholder="Tell us about your vehicle&apos;s condition, specific concerns, or any questions you have..."
+                    />
+                  </div>
+                  
+                  <div className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      id="consent"
+                      className="mt-1 h-4 w-4 text-brand-red border-brand-red/20 rounded focus:ring-brand-red"
+                      required
+                    />
+                    <label htmlFor="consent" className="text-sm text-gray-300">
+                      I consent to being contacted by JVR Detailing regarding my estimate request. *
+                    </label>
+                  </div>
+                  
+                  <button
+                    type="submit"
+                    className="w-full bg-brand-red hover:bg-brand-red-dark text-brand-white font-semibold py-4 px-6 rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2 focus:ring-offset-brand-black"
+                  >
+                    Request Estimate
+                  </button>
+                </form>
+              </div>
+            )}
           </div>
         )}
         
